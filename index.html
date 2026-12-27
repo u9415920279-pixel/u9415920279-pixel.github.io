@@ -21,13 +21,16 @@ header{height:80px;color:#f5ddb3;letter-spacing:.04em}
 .label{gap:12px;font:600 clamp(17px,2vw,24px)/1.1 Georgia,serif}
 .label svg{width:37px;height:37px;color:var(--brass)}
 .languages{gap:6px;position:relative}
-.languages label{border-radius:24px;color:#acaaa5;font-size:13px;font-weight:650;cursor:pointer;padding:9px 14px}
-.languages input,.reader{position:absolute;width:1px;height:1px;opacity:0}
-.languages input:checked+label{color:#ffdc9e;box-shadow:inset 0 0 0 1px #e2bc766e}
-.languages input:focus-visible+label,a:focus-visible{outline:2px solid #ffdf97;outline-offset:3px}
-.en{display:none}
-body:has(#en:checked) .uk{display:none}
-body:has(#en:checked) .en{display:inline}
+.languages a{border-radius:24px;color:#acaaa5;font-size:13px;font-weight:650;cursor:pointer;padding:9px 14px}
+.locale{position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none}
+.reader{position:absolute;width:1px;height:1px;opacity:0}
+.languages a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center;min-width:42px}
+.languages a:hover{color:#ffdc9e;background:#e2bc7612}
+.languages a[href="#uk"],#en:target~.page .languages a[href="#en"],#pt-BR:target~.page .languages a[href="#pt-BR"]{color:#ffdc9e;box-shadow:inset 0 0 0 1px #e2bc766e}
+#en:target~.page .languages a[href="#uk"],#pt-BR:target~.page .languages a[href="#uk"]{color:#acaaa5;box-shadow:none}
+a:focus-visible{outline:2px solid #ffdf97;outline-offset:3px}
+.en,.pt,#en:target~.page .uk,#pt-BR:target~.page .uk{display:none}
+#en:target~.page .en,#pt-BR:target~.page .pt{display:inline}
 main{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 article{min-width:0;position:relative;isolation:isolate;border-radius:8px;overflow:hidden;background:#160908;min-height:clamp(625px,calc(100svh - 156px),920px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3vw,54px);box-shadow:inset 0 0 0 1px #edca8d34;--light:#fad996}
 article+article{background:#061015;--light:#aeddd9}
@@ -55,37 +58,41 @@ footer a{color:#d7bc91;text-decoration:underline;text-underline-offset:4px}
  header{height:67px}main{grid-template-columns:1fr}header,main,footer{max-width:555px}
  article{min-height:clamp(565px,133vw,735px);padding:clamp(19px,6vw,32px)}
  figure img{object-position:50% 27%}article+article img{object-position:50% 34%}
- h2{font-size:clamp(36px,9vw,54px)}.languages label{padding:8px 11px}.label{gap:7px}.label svg{width:30px}
+ h2{font-size:clamp(36px,9vw,54px)}.languages a{padding:8px 11px}.label{gap:7px}.label svg{width:30px}
  .slug{font-size:10px}.play{margin-top:16px;width:100%}footer{flex-direction:column;text-align:center;padding-bottom:24px}
 }
+@media(max-width:450px){.label{font-size:15px;letter-spacing:0}.label svg{width:24px}.languages{gap:2px}.languages a{padding:10px 8px;letter-spacing:0}}
+@media(max-width:370px){header{height:auto;min-height:84px;gap:6px;flex-wrap:wrap;justify-content:center;padding:11px 0}.languages{gap:5px}.languages a{padding:10px 12px}}
 </style></head>
 <body>
+<span class="locale" id="uk" aria-hidden="true"></span><span class="locale" id="en" aria-hidden="true"></span><span class="locale" id="pt-BR" aria-hidden="true"></span>
+<div class="page">
 <header>
  <div class="label"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.3"><path d="M6 13l16 9L32 7l10 15 16-9-6 31-20 13-20-13Z M17 30l10 4m20-4-10 4M32 22v21"/></svg>Oleksandr9999666</div>
- <div class="languages" role="group" aria-label="Мова · Language"><input type="radio" name="lang" id="uk" checked><label for="uk">UA</label><input type="radio" name="lang" id="en"><label for="en" lang="en">EN</label></div>
+ <div class="languages" role="group" aria-label="Мова · Language · Idioma"><a href="#uk" lang="uk" aria-label="Українська">UA</a><a href="#en" lang="en" aria-label="English">EN</a><a href="#pt-BR" lang="pt-BR" aria-label="Português do Brasil">PT-BR</a></div>
 </header>
 <h1 class="reader">Monster Merge Empire 2026 · Мурпошта</h1>
 <main>
  <article>
   <figure><img alt="" src="empire.webp" width="900" height="1600"></figure>
-  <div class="slug"><b>I</b><span class="uk">Стратегія · Android</span><span class="en" lang="en">Strategy · Android</span></div>
+  <div class="slug"><b>I</b><span class="uk">Стратегія · Android</span><span class="en" lang="en">Strategy · Android</span><span lang="pt-BR" class="pt">Estratégia · Android</span></div>
   <aside>
    <h2 lang="en">Monster Merge</h2>
    <div class="sub" lang="en">Empire 2026</div>
-   <p><span class="uk">З порожньої урни брата лунають три удари. Об’єднуй істот і веди військо крізь десять темних царств.</span><span lang="en" class="en">Three knocks echo from your brother’s empty urn. Merge creatures and lead your army through ten dark realms.</span></p>
-   <a class="play" href="https://play.google.com/store/apps/details?id=com.planetevolutiontycoon.game"><span class="uk">Відкрити в Google Play</span><span lang="en" class="en">View on Google Play</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+   <p><span class="uk">З порожньої урни брата лунають три удари. Об’єднуй істот і веди військо крізь десять темних царств.</span><span lang="en" class="en">Three knocks echo from your brother’s empty urn. Merge creatures and lead your army through ten dark realms.</span><span lang="pt-BR" class="pt">Três batidas ecoam na urna vazia do seu irmão. Una criaturas e conduza seu exército por dez reinos sombrios.</span></p>
+   <a class="play" href="https://play.google.com/store/apps/details?id=com.planetevolutiontycoon.game"><span class="uk">Відкрити в Google Play</span><span lang="en" class="en">View on Google Play</span><span lang="pt-BR" class="pt">Ver no Google Play</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </aside>
  </article>
  <article>
   <figure><img alt="" src="post.webp" width="900" height="1600"></figure>
-  <div class="slug"><b>II</b><span class="uk">Головоломка · Android</span><span class="en" lang="en">Puzzle · Android</span></div>
+  <div class="slug"><b>II</b><span class="uk">Головоломка · Android</span><span class="en" lang="en">Puzzle · Android</span><span lang="pt-BR" class="pt">Quebra-cabeça · Android</span></div>
   <aside>
-   <h2><span class="uk">Мурпошта</span><span lang="en" class="en">Purrcel Post</span></h2>
-   <div class="sub"><span class="uk">Місто без світанку</span><span lang="en" class="en">The City Without Dawn</span></div>
-   <p><span class="uk">На вулицях сутеніє. Проведи кожного кота до його листа, заповни всі клітинки й не перетинай маршрути.</span><span lang="en" class="en">Night falls over the city. Guide each cat to its letter and cover every tile without crossing routes.</span></p>
-   <div class="play status"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span class="uk">Закрите тестування</span><span lang="en" class="en">Closed testing</span></div>
+   <h2><span class="uk">Мурпошта</span><span lang="en" class="en">Purrcel Post</span><span lang="pt-BR" class="pt">Purrcel Post</span></h2>
+   <div class="sub"><span class="uk">Місто без світанку</span><span lang="en" class="en">The City Without Dawn</span><span lang="pt-BR" class="pt">A cidade sem amanhecer</span></div>
+   <p><span class="uk">На вулицях сутеніє. Проведи кожного кота до його листа, заповни всі клітинки й не перетинай маршрути.</span><span lang="en" class="en">Night falls over the city. Guide each cat to its letter and cover every tile without crossing routes.</span><span lang="pt-BR" class="pt">Anoitece na cidade. Leve cada gato até sua carta e ocupe todas as casas sem cruzar caminhos.</span></p>
+   <div class="play status"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span class="uk">Закрите тестування</span><span lang="en" class="en">Closed testing</span><span lang="pt-BR" class="pt">Teste fechado</span></div>
   </aside>
  </article>
 </main>
-<footer><span class="uk">Monster Merge 2.0.0 уже в Google Play.</span><span class="en" lang="en">Monster Merge 2.0.0 is now on Google Play.</span><nav aria-label="Політики конфіденційності · Privacy policies"><span class="uk">Конфіденційність</span><span class="en" lang="en">Privacy</span><a href="monster-merge-privacy.html">Monster Merge</a><a href="purrcel-post-privacy.html"><span class="uk">Мурпошта</span><span lang="en" class="en">Purrcel Post</span></a></nav></footer>
-</body></html>
+<footer><span class="uk">Monster Merge доступна в Google Play.</span><span class="en" lang="en">Monster Merge is available on Google Play.</span><span lang="pt-BR" class="pt">Monster Merge está no Google Play.</span><nav aria-label="Політики конфіденційності · Privacy policies · Políticas de privacidade"><span class="uk">Конфіденційність</span><span class="en" lang="en">Privacy</span><span lang="pt-BR" class="pt">Privacidade</span><span class="uk"><a href="monster-merge-privacy.html">Monster Merge</a></span><span lang="en" class="en"><a href="monster-merge-privacy.html#en">Monster Merge</a></span><span lang="pt-BR" class="pt"><a href="monster-merge-privacy.html#pt-BR">Monster Merge</a></span><span class="uk"><a href="purrcel-post-privacy.html">Мурпошта</a></span><span lang="en" class="en"><a href="purrcel-post-privacy.html#en">Purrcel Post</a></span><span lang="pt-BR" class="pt"><a href="purrcel-post-privacy.html#en" lang="en">Purrcel Post (EN)</a></span></nav></footer>
+</div></body></html>
